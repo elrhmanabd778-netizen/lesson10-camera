@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مَن وراء الكاميرا؟ — الصف السادس الابتدائي</title>
+<style>
+:root{
+  --navy:#1b2a5e;
+  --navy-dark:#131f47;
+  --gold:#d4af37;
+  --gold-light:#f3e5b8;
+  --ivory:#fffdf4;
+  --ink:#22293f;
+  --muted:#5b6280;
+  --green:#1e7d46;
+  --red:#b3261e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",serif;
+  background:var(--ivory);
+  color:var(--ink);
+  line-height:1.9;
+}
+header{
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dark) 100%);
+  color:#fff;
+  text-align:center;
+  padding:38px 18px 30px;
+  border-bottom:5px solid var(--gold);
+}
+header .kicker{
+  color:var(--gold-light);
+  font-size:1rem;
+  letter-spacing:.5px;
+}
+header h1{
+  font-size:2.3rem;
+  color:var(--gold);
+  margin:6px 0 4px;
+  line-height:1.4;
+}
+header .sub{font-size:1.05rem;color:#e8ebf7}
+header .badge{
+  display:inline-block;
+  margin-top:14px;
+  background:var(--ivory);
+  color:var(--navy);
+  border:2px solid var(--gold);
+  border-radius:999px;
+  padding:4px 20px;
+  font-weight:700;
+}
+main{max-width:860px;margin:0 auto;padding:24px 16px 10px}
+section{margin-bottom:34px}
+h2{
+  color:var(--navy);
+  font-size:1.45rem;
+  border-right:6px solid var(--gold);
+  padding-right:12px;
+  margin-bottom:16px;
+  line-height:1.5;
+}
+.card{
+  background:#fff;
+  border:1px solid #e7dfc4;
+  border-radius:14px;
+  padding:20px 22px;
+  box-shadow:0 2px 10px rgba(27,42,94,.06);
+}
+.idea{
+  background:linear-gradient(160deg,#fff 0%,#fdf6dd 100%);
+  border:2px solid var(--gold);
+  font-size:1.12rem;
+  text-align:center;
+}
+.idea strong{color:var(--navy)}
+.para-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.para{
+  background:#fff;
+  border:1px solid #e7dfc4;
+  border-top:5px solid var(--navy);
+  border-radius:14px;
+  padding:18px 20px;
+  box-shadow:0 2px 10px rgba(27,42,94,.06);
+}
+.para .num{
+  display:inline-block;
+  background:var(--navy);
+  color:var(--gold);
+  font-weight:700;
+  border-radius:50%;
+  width:34px;height:34px;
+  line-height:34px;
+  text-align:center;
+  margin-bottom:8px;
+}
+.para h3{color:var(--navy);font-size:1.15rem;margin-bottom:6px;line-height:1.6}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.point{
+  background:#fff;
+  border:1px solid #e7dfc4;
+  border-right:5px solid var(--gold);
+  border-radius:12px;
+  padding:14px 18px;
+  box-shadow:0 2px 8px rgba(27,42,94,.05);
+}
+.point strong{color:var(--navy)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(27,42,94,.06)}
+th{
+  background:var(--navy);
+  color:var(--gold);
+  padding:12px 14px;
+  font-size:1.05rem;
+  text-align:right;
+}
+td{padding:11px 14px;border-top:1px solid #efe8cf}
+tr:nth-child(even) td{background:#fdf9ec}
+td.word{font-weight:700;color:var(--navy);white-space:nowrap}
+.qa{margin-bottom:14px}
+.qa .q{
+  background:#fff;
+  border:1px solid #e7dfc4;
+  border-radius:12px;
+  padding:14px 18px;
+  box-shadow:0 2px 8px rgba(27,42,94,.05);
+}
+.qa .q strong{color:var(--navy)}
+.qa button{
+  margin-top:10px;
+  background:var(--navy);
+  color:var(--gold-light);
+  border:2px solid var(--gold);
+  border-radius:999px;
+  padding:5px 22px;
+  font-family:inherit;
+  font-size:.98rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.qa button:hover{background:var(--navy-dark)}
+.qa .a{
+  display:none;
+  margin-top:12px;
+  background:#fdf6dd;
+  border:1px dashed var(--gold);
+  border-radius:10px;
+  padding:12px 16px;
+}
+.qa .a.open{display:block}
+.quiz-q{
+  background:#fff;
+  border:1px solid #e7dfc4;
+  border-radius:14px;
+  padding:18px 20px;
+  margin-bottom:16px;
+  box-shadow:0 2px 8px rgba(27,42,94,.05);
+}
+.quiz-q .qtext{font-weight:700;color:var(--navy);margin-bottom:12px}
+.quiz-q .qtext .qnum{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--navy);
+  border-radius:50%;
+  width:30px;height:30px;
+  line-height:30px;
+  text-align:center;
+  margin-left:8px;
+  font-size:.95rem;
+}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{
+  font-family:inherit;
+  font-size:1rem;
+  text-align:right;
+  background:var(--ivory);
+  border:2px solid #ddd3ab;
+  border-radius:10px;
+  padding:10px 14px;
+  cursor:pointer;
+  color:var(--ink);
+  line-height:1.7;
+}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct{background:#e3f4e9;border-color:var(--green);color:var(--green);font-weight:700}
+.opt.wrong{background:#fbe7e5;border-color:var(--red);color:var(--red);font-weight:700}
+.feedback{display:none;margin-top:12px;font-weight:700}
+.feedback.show{display:block}
+.feedback.ok{color:var(--green)}
+.feedback.no{color:var(--red)}
+.score-box{
+  display:none;
+  text-align:center;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dark) 100%);
+  color:#fff;
+  border:3px solid var(--gold);
+  border-radius:16px;
+  padding:26px 20px;
+  margin-top:8px;
+}
+.score-box.show{display:block}
+.score-box .score{font-size:2.2rem;color:var(--gold);font-weight:800;line-height:1.4}
+.score-box button{
+  margin-top:14px;
+  background:var(--gold);
+  color:var(--navy);
+  border:none;
+  border-radius:999px;
+  padding:8px 30px;
+  font-family:inherit;
+  font-size:1rem;
+  font-weight:800;
+  cursor:pointer;
+}
+.lesson-end{
+  background:linear-gradient(160deg,#fff 0%,#fdf6dd 100%);
+  border:2px solid var(--gold);
+  text-align:center;
+  font-size:1.12rem;
+}
+.lesson-end strong{color:var(--navy)}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:10px 16px 34px;
+  font-size:1rem;
+}
+footer .line{
+  width:120px;height:3px;
+  background:var(--gold);
+  margin:0 auto 14px;
+  border-radius:2px;
+}
+@media (max-width:640px){
+  header h1{font-size:1.8rem}
+  .para-grid,.points,.opts{grid-template-columns:1fr}
+  main{padding:20px 12px 6px}
+  .card,.para,.quiz-q{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">قراءة — الوحدة الثالثة: العلم والخيال والمستقبل</div>
+  <h1>مَن وراء الكاميرا؟</h1>
+  <div class="sub">اللغة العربية — الصف السادس الابتدائي — الترم الأول</div>
+  <div class="badge">ملخص الدرس</div>
+</header>
+
+<main>
+
+  <section>
+    <h2>الفكرة العامة</h2>
+    <div class="card idea">
+      وراء الكاميرا التي نستخدمها كل يوم يقف عالم عربي جليل هو
+      <strong>الحسن بن الهيثم</strong>، الذي بدأت عنده فكرة الكاميرا منذ
+      <strong>أكثر من ألف عام</strong>؛ ويدعونا الدرس إلى أن نقتدي به في
+      <strong>حب الاستطلاع العلمي</strong>، وأن نترك بصمة في مسار العلم.
+    </div>
+  </section>
+
+  <section>
+    <h2>ملخص فقرات الدرس</h2>
+    <div class="para-grid">
+      <div class="para">
+        <span class="num">١</span>
+        <h3>حياة بلا كاميرا</h3>
+        <p>تخيّل حياتنا لو لم تكن هناك كاميرا؛ فلن نجد صورًا شخصية في الأوراق الرسمية، ولن نحتفظ بصور تذكارية لمن نحب، ولن يكون هناك تلفاز ولا سينما. هكذا ندرك كم غيّرت الكاميرا حياتنا.</p>
+      </div>
+      <div class="para">
+        <span class="num">٢</span>
+        <h3>من البصرة إلى مصر وخصائص الضوء</h3>
+        <p>وُلد العالم العربي الحسن بن الهيثم في البصرة، ثم انتقل إلى مصر في عصر ازدهرت فيه العلوم وكثرت الاكتشافات. وهناك اهتم بدراسة خصائص الضوء، أي صفاته المميزة، وحاول أن يفهم كيف يسير وكيف نرى به الأشياء.</p>
+      </div>
+      <div class="para">
+        <span class="num">٣</span>
+        <h3>الغرفة المظلمة والعدسات</h3>
+        <p>لاحظ ابن الهيثم أن الضوء إذا دخل من فتحة صغيرة في غرفة مظلمة عرض صورة مقلوبة لما هو خارج الغرفة. وكانت هذه الملاحظة المذهلة أساس فكرة صناعة عدسات الكاميرات الحديثة.</p>
+      </div>
+      <div class="para">
+        <span class="num">٤</span>
+        <h3>كتاب المناظر وحب الاستطلاع</h3>
+        <p>ألّف ابن الهيثم «كتاب المناظر» في علم البصريات، وشرح فيه كيفية رؤية الأشياء، وظل كتابه يُدرَّس في أوروبا عدة قرون. ويدعونا الدرس إلى الاقتداء به في حب الاستطلاع، لا الاكتفاء بالفخر بالعلماء.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>أهم ما في الدرس</h2>
+    <div class="points">
+      <div class="point"><strong>فكرة عمرها أكثر من ألف عام</strong>؛ فالكاميرا لم تبدأ في عصرنا، بل بدأت فكرتها عند الحسن بن الهيثم.</div>
+      <div class="point"><strong>الكاميرا حولنا في كل مكان</strong>؛ في الأوراق الرسمية والصور التذكارية والتلفاز والسينما.</div>
+      <div class="point"><strong>ملاحظة صغيرة صنعت فكرة كبيرة</strong>؛ صورة مقلوبة في غرفة مظلمة كانت أساس عدسات الكاميرات الحديثة.</div>
+      <div class="point"><strong>كتاب عبر القرون</strong>؛ ظل «كتاب المناظر» يُدرَّس في أوروبا عدة قرون لما فيه من شرح لكيفية رؤية الأشياء.</div>
+      <div class="point"><strong>الاقتداء لا الفخر فقط</strong>؛ المطلوب أن نحب الاستطلاع ونبحث، لنترك بصمة في مسار العلم.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>معاني الكلمات</h2>
+    <table>
+      <tr><th>الكلمة</th><th>المعنى</th></tr>
+      <tr><td class="word">الجليل</td><td>العظيم</td></tr>
+      <tr><td class="word">ازدهرت</td><td>تطورت وتقدمت، مضادها: تأخرت</td></tr>
+      <tr><td class="word">خصائص</td><td>صفات مميزة، مفردها: خصيصة</td></tr>
+      <tr><td class="word">قرون</td><td>مئات السنين، مفردها: قرن وهو مائة سنة</td></tr>
+      <tr><td class="word">بصمة</td><td>أثر</td></tr>
+      <tr><td class="word">التقنيات</td><td>أساليب إنجاز العمل</td></tr>
+      <tr><td class="word">حب الاستطلاع</td><td>الرغبة في المعرفة</td></tr>
+      <tr><td class="word">مسار</td><td>طريق أو خط سير</td></tr>
+      <tr><td class="word">مذهل</td><td>مدهش جدًا</td></tr>
+      <tr><td class="word">عدسات</td><td>قطع زجاجية تجمع الضوء وتساعد على تكوين الصورة</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>سؤال وجواب</h2>
+
+    <div class="qa">
+      <div class="q"><strong>س١: مَن صاحب فكرة الكاميرا؟ ومتى بدأت فكرتها؟</strong><br>
+        <button type="button" onclick="toggleAnswer(this)">أظهر الإجابة</button>
+        <div class="a">صاحب فكرة الكاميرا هو العالم العربي الحسن بن الهيثم، وتعود فكرتها إلى أكثر من ألف عام.</div>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><strong>س٢: ماذا كان سيحدث لو لم توجد الكاميرا؟</strong><br>
+        <button type="button" onclick="toggleAnswer(this)">أظهر الإجابة</button>
+        <div class="a">لم تكن لتوجد صور شخصية في الأوراق الرسمية، ولا صور تذكارية نحتفظ بها، ولا تلفاز، ولا سينما.</div>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><strong>س٣: أين وُلد ابن الهيثم؟ وإلى أين انتقل؟ وكيف كان عصره؟</strong><br>
+        <button type="button" onclick="toggleAnswer(this)">أظهر الإجابة</button>
+        <div class="a">وُلد ابن الهيثم في البصرة، ثم انتقل إلى مصر في عصر ازدهرت فيه العلوم والاكتشافات، وهناك اهتم بدراسة خصائص الضوء.</div>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><strong>س٤: ماذا لاحظ ابن الهيثم في الغرفة المظلمة؟ وما أهمية ملاحظته؟</strong><br>
+        <button type="button" onclick="toggleAnswer(this)">أظهر الإجابة</button>
+        <div class="a">لاحظ أن الضوء الداخل من فتحة صغيرة في غرفة مظلمة يعرض صورة مقلوبة لما خارج الغرفة، وكانت هذه الملاحظة أساس فكرة صناعة عدسات الكاميرات الحديثة.</div>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><strong>س٥: ما «كتاب المناظر»؟ وإلامَ يدعونا الدرس؟</strong><br>
+        <button type="button" onclick="toggleAnswer(this)">أظهر الإجابة</button>
+        <div class="a">«كتاب المناظر» كتاب ألّفه ابن الهيثم في علم البصريات وشرح فيه كيفية رؤية الأشياء، وظل يُدرَّس في أوروبا عدة قرون. ويدعونا الدرس إلى الاقتداء به في حب الاستطلاع العلمي وترك بصمة في مسار العلم، لا مجرد الفخر بالعلماء.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>اختبر نفسك</h2>
+    <div id="quiz"></div>
+    <div class="score-box" id="scoreBox">
+      <div>نتيجتك</div>
+      <div class="score" id="scoreText"></div>
+      <div id="scoreMsg"></div>
+      <button type="button" onclick="resetQuiz()">حاول مرة أخرى</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>درس نتعلمه</h2>
+    <div class="card lesson-end">
+      لا يكفي أن نفخر بعلمائنا، بل الأجمل أن <strong>نقتدي بهم</strong>؛ نسأل ونلاحظ ونبحث
+      بحب استطلاع حقيقي، فقد تبدأ من ملاحظة صغيرة فكرة مذهلة تترك
+      <strong>بصمة في مسار العلم</strong>.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="line"></div>
+  مستر عبدالرحمن سنوسي — معلم اللغة العربية
+</footer>
+
+<script>
+function toggleAnswer(btn){
+  var a = btn.parentElement.querySelector('.a');
+  var open = a.classList.toggle('open');
+  btn.textContent = open ? 'أخفِ الإجابة' : 'أظهر الإجابة';
+}
+
+var QUESTIONS = [
+  {q:'صاحب فكرة الكاميرا هو العالم العربي:',
+   opts:['مخترع من عصرنا الحديث','الحسن بن الهيثم','صانع عدسات مجهول','عالم لم يُعرف اسمه'], answer:1},
+  {q:'تعود فكرة الكاميرا إلى:',
+   opts:['مائة عام تقريبًا','خمسين عامًا تقريبًا','أكثر من ألف عام','العام الماضي'], answer:2},
+  {q:'أي مما يلي لن يوجد لو لم تكن هناك كاميرا؟',
+   opts:['التلفاز والسينما','الكتب الورقية','المدارس','الطرق والبيوت'], answer:0},
+  {q:'وُلد الحسن بن الهيثم في:',
+   opts:['مصر','أوروبا','مكان غير معروف','البصرة'], answer:3},
+  {q:'الكتاب الذي ألّفه ابن الهيثم في علم البصريات وشرح فيه كيفية رؤية الأشياء هو:',
+   opts:['كتاب الكاميرا','كتاب المناظر','كتاب العدسات','كتاب الصور'], answer:1},
+  {q:'اهتم ابن الهيثم بدراسة خصائص:',
+   opts:['الصوت','الحرارة','الضوء','الماء'], answer:2},
+  {q:'لاحظ ابن الهيثم أن الضوء الداخل من فتحة صغيرة في غرفة مظلمة يعرض:',
+   opts:['صورة معتدلة تمامًا','لا صورة على الإطلاق','ظلًا بلا ملامح','صورة مقلوبة لما خارج الغرفة'], answer:3},
+  {q:'كانت ملاحظة ابن الهيثم في الغرفة المظلمة أساس فكرة:',
+   opts:['صناعة عدسات الكاميرات الحديثة','بناء الغرف المظلمة للسكن','صناعة الأوراق الرسمية','رسم الصور التذكارية باليد'], answer:0},
+  {q:'معنى «حب الاستطلاع»:',
+   opts:['الكسل عن البحث','الفخر بالعلماء فقط','الرغبة الشديدة في المعرفة والبحث','تقليد الآخرين'], answer:2},
+  {q:'يدعونا الدرس في نهايته إلى:',
+   opts:['مجرد الفخر بالعلماء','الاقتداء بابن الهيثم وترك بصمة في مسار العلم','ترك البحث والاكتشاف','انتظار من يخترع لنا كل شيء'], answer:1}
+];
+
+var answered = 0, score = 0;
+var AR_NUM = ['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+
+function buildQuiz(){
+  answered = 0; score = 0;
+  var box = document.getElementById('quiz');
+  box.innerHTML = '';
+  document.getElementById('scoreBox').classList.remove('show');
+  QUESTIONS.forEach(function(item, qi){
+    var div = document.createElement('div');
+    div.className = 'quiz-q';
+    var html = '<div class="qtext"><span class="qnum">' + AR_NUM[qi] + '</span>' + item.q + '</div><div class="opts">';
+    item.opts.forEach(function(opt, oi){
+      html += '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '">' + opt + '</button>';
+    });
+    html += '</div><div class="feedback"></div>';
+    div.innerHTML = html;
+    box.appendChild(div);
+  });
+  var buttons = box.querySelectorAll('.opt');
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ pick(b); });
+  });
+}
+
+function pick(btn){
+  var qi = parseInt(btn.getAttribute('data-q'), 10);
+  var oi = parseInt(btn.getAttribute('data-o'), 10);
+  var item = QUESTIONS[qi];
+  var wrap = btn.closest('.quiz-q');
+  var opts = wrap.querySelectorAll('.opt');
+  opts.forEach(function(o){ o.disabled = true; });
+  opts[item.answer].classList.add('correct');
+  var fb = wrap.querySelector('.feedback');
+  if(oi === item.answer){
+    score++;
+    fb.textContent = 'إجابة صحيحة، أحسنت.';
+    fb.className = 'feedback show ok';
+  }else{
+    btn.classList.add('wrong');
+    fb.textContent = 'إجابة غير صحيحة. الإجابة الصحيحة: ' + item.opts[item.answer];
+    fb.className = 'feedback show no';
+  }
+  answered++;
+  if(answered === QUESTIONS.length){
+    var sb = document.getElementById('scoreBox');
+    document.getElementById('scoreText').textContent = score + ' من ' + QUESTIONS.length;
+    var msg;
+    if(score === QUESTIONS.length){ msg = 'ممتاز! أنت نجم الدرس.'; }
+    else if(score >= 8){ msg = 'رائع! فهمت الدرس جيدًا.'; }
+    else if(score >= 5){ msg = 'جيد، راجع الملخص مرة أخرى وستتفوق.'; }
+    else { msg = 'لا بأس، اقرأ الملخص بهدوء ثم حاول مرة أخرى.'; }
+    document.getElementById('scoreMsg').textContent = msg;
+    sb.classList.add('show');
+    sb.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+
+function resetQuiz(){ buildQuiz(); }
+
+buildQuiz();
+</script>
+</body>
+</html>
